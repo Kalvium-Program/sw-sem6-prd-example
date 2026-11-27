@@ -6,11 +6,12 @@ Team 12 (example); Sprint 1; DevOps; authors Casey and Sam; faculty reviewer Tay
 
 ## 2. Overview and background
 
-Campus event volunteers use a working Campus Events API to check event details before opening registration. On a fresh laptop, a second volunteer cannot reliably start the app, tell whether a change broke the events route, or recover after a bad release without asking the original developer. Teams need a repeatable way to run, check and recover the existing app without losing event records. The API already exists; this project improves how it is operated.
+Campus event volunteers use Campus Events to confirm the latest room before sending attendees to a workshop. When a room moves or a release fails, a volunteer on a second laptop may have to wait for the original developer to start or recover the API. The team needs a second operator to run a current copy of the service, check changes before release, and restore it after a compatible app failure without losing event records. The API already serves event records. This project changes how the service is started, checked and recovered, not how rooms are assigned.
 
 ## 3. Target users
 
-Event volunteer: checks event records before registration. Student operator: starts and updates the API and currently relies on the original developer for recovery.
+- **Registration volunteer (Sam):** checks the current room and directs attendees. When the API is unavailable, the volunteer has to ask someone with a working copy.
+- **Student operator:** starts the service, checks changes, and handles recovery. Today those steps depend on the original developer.
 
 ## 4. Goals and success measures
 
@@ -30,16 +31,16 @@ Event volunteer: checks event records before registration. Student operator: sta
 
 ## 6. User stories and acceptance criteria
 
-**F1:** As an operator, I want one startup command so I can prepare the API without its author.
+**F1 · Start the service.** As a student operator, I want to start the full stack from a fresh clone so the desk can use it without the original developer.
 - From a fresh clone with documented prerequisites met, one command starts the stack without manual service starts.
-- `GET /api/events` returns HTTP 200 and the expected seeded fixture.
+- `GET /api/events` returns HTTP 200 and the expected dummy workshop and its room.
 
 **F2:** As a reviewer, I want a PR check so I can see regressions before merging.
 - A valid PR shows passing lint, build and smoke checks.
 - A fixture PR with a broken events route fails the smoke check and keeps app logs.
 
-**F3:** As a volunteer, I want records kept across app replacement so event details are not lost.
-- Capture the ID and label of one dummy record before replacing the app.
+**F3 · Keep event records.** As a registration volunteer, I want an app replacement to leave existing event records intact so I can still direct attendees to the right room.
+- Given a running stack, record one dummy event ID and label, then replace only the app container.
 - After app replacement, the same record is returned without re-seeding.
 
 **F4:** As an operator, I want repeatable rollback steps so I can recover without the author.
